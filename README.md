@@ -1,14 +1,35 @@
-# ECN 1A — interactive study guide
+# ECN 1A Microeconomics Study Guide — interactive, free (UC Davis Principles of Microeconomics)
 
-Interactive study guide for **UC Davis ECN 1A (Principles of Microeconomics)**, built against
-Mateer, Coppock & Nietfeld. One self-contained HTML file per chapter — no build step, no
-dependencies, no network calls. Opens from `file://`, deploys to GitHub Pages as-is.
+**Free interactive study guide for introductory microeconomics**, built for UC Davis
+ECN 1A against Mateer, Coppock & Nietfeld. Eleven chapters with live economic models
+you can drag (supply and demand, elasticity, tax incidence, price controls,
+externalities, cost curves), spaced retrieval checkpoints, and practice quizzes and
+exams. Useful for any Econ 101 / principles of microeconomics course.
 
-```
-index.html                     chapter hub
-ch01-five-foundations.html     Chapter 1 — complete (131 KB, everything inline)
-smoke.mjs                      headless check: console errors + model arithmetic + every path
-```
+**▶ Start studying:** https://rachokthebot-dev.github.io/econ-1a-study-guide/
+
+[![Chapter 4, Supply and Demand: "The model the rest of the course runs on"](docs/screenshots/chapter-04.webp)](https://rachokthebot-dev.github.io/econ-1a-study-guide/ch04-supply-and-demand.html)
+
+| Live supply-and-demand model | All eleven chapters |
+|---|---|
+| ![Shift one thing, find the new equilibrium: demand and supply curves with sliders for income, substitutes, input cost and technology](docs/screenshots/supply-demand-model.webp) | ![Chapter hub listing all eleven chapters](docs/screenshots/chapter-hub.webp) |
+
+## Chapters
+
+1. Five foundations of economics (incentives, trade-offs, opportunity cost, marginal thinking, trade)
+2. Gains from trade and comparative advantage
+3. The production possibilities frontier
+4. Supply and demand
+5. Elasticity
+6. Market outcomes: consumer and producer surplus
+7. Tax incidence
+8. Price controls
+9. Externalities and public goods
+10. Business costs
+11. Competitive firms
+
+One self-contained HTML file per chapter: no build step on the host, no
+dependencies, no network calls. Opens from `file://` and deploys to GitHub Pages as-is.
 
 ## What each chapter contains
 
@@ -41,7 +62,7 @@ device or browser.
 | Every distractor is a named misconception with its own rebuttal | Plausible, misconception-based distractors discriminate; implausible ones measure nothing. The usual failure mode of generated quizzes |
 | Models compute rather than assert | Several traps (living expenses in opportunity cost, "keep going while total benefit rises") only land when you can watch the number move |
 
-## Chapter 1 models
+## Example: Chapter 1 models
 
 | Applet | Computed | Teaches |
 |---|---|---|
@@ -53,21 +74,22 @@ device or browser.
 ## Verify before claiming it works
 
 A page like this fails silently — one thrown error gives you a clean-looking screen with dead
-sliders. `smoke.mjs` loads the page in headless Chromium, fails on any console error, asserts the
+sliders. `verify.mjs` loads the page in headless Chromium, fails on any console error, asserts the
 model arithmetic against hand-computed values, exercises every question type, reloads to confirm
 the spaced-recall queue actually brings items back, and submits the quiz against a known key.
 
 ```bash
 python3 -m http.server 8777 &
 npm i -D playwright && npx playwright install chromium
-node smoke.mjs http://localhost:8777/ch01-five-foundations.html
+node verify.mjs http://localhost:8777/ch01-five-foundations.html src/ch01/spec.json
 ```
 
 ## Deploy
 
-Push to GitHub, then Settings → Pages → deploy from branch, root. There is nothing to build.
+`python3 build.py` assembles the chapters from `src/` at authoring time. Push to GitHub, then
+Settings → Pages → deploy from branch, root. The host builds nothing.
 
-## Status
+## Quizzes and written practice exams
 
 Eleven chapters. 1–7 end in a graded multiple-choice quiz. 8–11 (price controls, externalities and
 public goods, business costs, competitive firms) end in a **10-question written practice exam** in
@@ -85,3 +107,5 @@ Verify every chapter with `node verify.mjs file://$PWD/chNN-*.html src/chNN/spec
 
 An independent study aid, not affiliated with UC Davis or the publisher. Concepts are paraphrased
 and drilled; no textbook text, figures or problem sets are reproduced.
+
+Code is MIT licensed, see [`LICENSE`](LICENSE).
