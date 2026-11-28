@@ -20,6 +20,16 @@ SHELL = """<!doctype html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title} · ECN 1A study guide</title>
 <meta name="description" content="{desc}">
+<link rel="canonical" href="https://rachokthebot-dev.github.io/econ-1a-study-guide/{file}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ECN 1A study guide">
+<meta property="og:title" content="{title} · ECN 1A study guide">
+<meta property="og:description" content="{desc}">
+<meta property="og:url" content="https://rachokthebot-dev.github.io/econ-1a-study-guide/{file}">
+<meta property="og:image" content="https://rachokthebot-dev.github.io/econ-1a-study-guide/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <style>
 {css}</style>
 </head>
@@ -124,7 +134,7 @@ for d in chapters:
         '<a href="#%s">%s <span class="n">%s</span></a>' % (a, t, n)
         for a, t, n in m['toc'])
     html = SHELL.format(
-        title=m['title'], desc=m['desc'], css=css, num=m['num'], h1=m['h1'],
+        title=m['title'], desc=m['desc'], file=m['file'], css=css, num=m['num'], h1=m['h1'],
         intro=m['intro'], stats=m['stats'], toc=toc, hero=m['hero'],
         updated=stamps.setdefault(m['id'], updated(d)), herotag=m['herotag'], herosub=m['herosub'], next=m['next'], total=len(chapters),
         body=(d / 'body.html').read_text(), helpers=helpers,
